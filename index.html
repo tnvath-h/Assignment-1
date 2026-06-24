@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Math Challenge</title>
+    <style>
+        /* --- 1. CSS STYLING & LAYOUT --- */
+        :root {
+            --primary-color: #4a90e2;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #eef2f7;
+            color: var(--dark-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #357abd);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Container for Sections */
+        main {
+            max-width: 800px;
+            width: 100%;
+            margin: -3rem auto 0 auto;   /* Pulls elements up into the visual center */
+            padding: 0 1rem 2rem 1rem;
+            flex: 1;
+            
+            /* Centers everything vertically */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Intro Section */
+        #intro h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #eef2f7;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Game Section (Main Content) */
+        #game-container {
+            position: relative;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            background: #ffffff;
+        }
+
+        .score-box {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--dark-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .question-display {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 2.5rem 0 1.5rem 0;
+            color: var(--dark-color);
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="number"] {
+            width: 150px;
+            padding: 0.8rem;
+            font-size: 1.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #357abd;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #feedback {
+            font-size: 1.2rem;
+            font-weight: bold;
+            height: 30px;
+            margin-top: 1rem;
+        }
+
+        /* Info / Features Section */
+        #info h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .features-list {
+            list-style-type: none;
+        }
+
+        .features-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .features-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: var(--dark-color);
+            color: #a0aec0;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Quick Math Challenge</h1>
+    </header>
+
+    <main>
+        <section id="intro">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eef2f7; padding-bottom: 0.5rem; margin-bottom: 1rem;">
+                <h2 style="border: none; margin: 0; padding: 0;">How to Play</h2>
+                <button id="toggle-rules-btn" onclick="toggleRules()" style="padding: 0.4rem 1rem; font-size: 0.9rem;">Hide Rules</button>
+            </div>
+            
+            <div id="rules-content">
+                <p>Two numbers will be randomly generated between 1 and 50 along with a basic math operator (<strong>+ , - , * , /</strong>). Your goal is to type in the answer and click submit to confirm it. Your point will increase by 1 each time you answer correctly.</p>
+                <p style="margin-top: 0.5rem; color: #718096;"><em>Note: For division (/) questions, please round your answer to exactly 1 decimal place if necessary (e.g., 1.3).</em></p>
+            </div>
+        </section>
+
+        <section id="game-container">
+            <div class="score-box">
+                Score: <span id="score">0</span>
+            </div>
+
+            <div class="question-display" id="question">-- Loading --</div>
+
+            <div class="input-group">
+                <input type="number" id="answer-input" step="any" placeholder="?">
+                <button id="submit-btn" onclick="checkAnswer()">Submit</button>
+            </div>
+
+            <div id="feedback"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>By Thanavath Hirunpraditkul M.6/2 No.14</p>
+    </footer>
+
+    <script>
+        // Global variables to store the current state
+        let num1 = 0;
+        let num2 = 0;
+        let operation = '';
+        let correctAnswer = 0;
+        let score = 0;
+
+        // Elements
+        const questionElement = document.getElementById('question');
+        const answerInput = document.getElementById('answer-input');
+        const feedbackElement = document.getElementById('feedback');
+        const scoreElement = document.getElementById('score');
+
+        // Function to generate a new random math problem
+        function generateQuestion() {
+            const operations = ['+', '-', '*', '/'];
+            
+            // Randomly select numbers between 1 and 50
+            num1 = Math.floor(Math.random() * 50) + 1;
+            num2 = Math.floor(Math.random() * 50) + 1;
+            
+            // Randomly pick an operation
+            operation = operations[Math.floor(Math.random() * operations.length)];
+
+            // Calculate the correct answer based on the operation
+            if (operation === '+') {
+                correctAnswer = num1 + num2;
+            } else if (operation === '-') {
+                correctAnswer = num1 - num2;
+            } else if (operation === '*') {
+                correctAnswer = num1 * num2;
+            } else if (operation === '/') {
+                // Calculate exact division then round to 1 decimal place
+                let exactResult = num1 / num2;
+                correctAnswer = Math.round(exactResult * 10) / 10;
+            }
+
+            // Update the UI text
+            questionElement.innerText = `${num1} ${operation} ${num2} =`;
+            
+            // Clear input box and reset feedback styling
+            answerInput.value = '';
+            feedbackElement.innerText = '';
+            answerInput.focus();
+        }
+
+        // Function to validate user's answer
+        function checkAnswer() {
+            const userInputValue = answerInput.value;
+            
+            // Validation: check if input is empty
+            if (userInputValue.trim() === '') {
+                feedbackElement.innerText = "Please type an answer first!";
+                feedbackElement.style.color = "var(--error-color)";
+                return;
+            }
+
+            const userAnswer = parseFloat(userInputValue);
+
+            // Compare user answer with correct answer
+            if (userAnswer === correctAnswer) {
+                feedbackElement.innerText = "Correct!";
+                feedbackElement.style.color = "var(--success-color)";
+                
+                // Add 1 point to the score counter
+                score++;
+                scoreElement.innerText = score;
+
+                // Wait 1.2 seconds, then load a new question automatically
+                setTimeout(generateQuestion, 1200);
+            } else {
+                feedbackElement.innerText = "Wrong answer!";
+                feedbackElement.style.color = "var(--error-color)";
+            }
+        }
+
+        // Listen for "Enter" key press inside the input field for smoother gameplay
+        answerInput.addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                checkAnswer();
+            }
+        });
+
+        // Function to show/hide the rules content
+        function toggleRules() {
+            const rulesContent = document.getElementById('rules-content');
+            const toggleBtn = document.getElementById('toggle-rules-btn');
+
+            if (rulesContent.style.display === 'none') {
+                rulesContent.style.display = 'block';
+                toggleBtn.innerText = 'Hide Rules';
+            } else {
+                rulesContent.style.display = 'none';
+                toggleBtn.innerText = 'Show Rules';
+            }
+        }
+
+        // Initialize the game when the page loads
+        window.onload = generateQuestion;
+    </script>
+</body>
+</html>
